@@ -1,6 +1,7 @@
 
 // starts the project
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 /**
  * Main entry point for the Formula 1 Driver Performance
@@ -27,6 +28,15 @@ public class Main {
         // Start the graphical user interface
         // on Swing's Event Dispatch Thread.
         SwingUtilities.invokeLater(() -> {
+
+            // Use a consistent appearance across Windows,
+            // macOS, and Linux to improve button visibility.
+            try {
+                UIManager.setLookAndFeel(
+                        UIManager.getCrossPlatformLookAndFeelClassName());
+            } catch (Exception e) {
+                System.err.println("Unable to set cross-platform look and feel.");
+            }
 
             F1Dashboard dashboard = new F1Dashboard();
 
